@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Esercizio 6</title>
+
+<style>
+    #o1{
+        color: blue;
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    #maiuscolo{
+        color: red;
+        font-size: 30px;
+        font-weight: bold;
+    }
+
+    #lunghezza{
+        color:red;
+        font-size: 30px;
+        font-weight: bold;
+    }
+</style>
+
+</head>
+
+<body>
+
+<p>Esercizi di esempio di conversioni con le stringhe</p>
+
+<input type="text" id="in1" value="costituzione"> <br><br>
+
+<button onclick="conversione()">Converti</button>
+
+<h1>Risultati:</h1>
+
+<p id="o1"></p>
+<p id="maiuscolo"></p>
+<p id="lunghezza"></p>
+<p id="invertita"></p>
+<p id="secondocarattere"></p>
+
+<script>
+
+function conversione(){
+
+    let testo = document.getElementById("in1").value;
+
+    // 1) ristampo la stringa in blu
+    document.getElementById("o1").innerText = testo;
+
+    // 2) prima lettera maiuscola
+    let primaMaiuscola = testo.charAt(0).toUpperCase() + testo.slice(1);
+
+    // 3) stampo in rosso
+    document.getElementById("maiuscolo").innerText = primaMaiuscola;
+
+    // 4) conto i caratteri
+    document.getElementById("lunghezza").innerText =
+        "La lunghezza è: " + testo.length;
+
+    // 5) inverto la stringa
+    let invertita = testo.split("").reverse().join("");
+    document.getElementById("invertita").innerText =
+        "Stringa invertita: " + invertita;
+
+    // 6) secondo carattere della stringa invertita
+    document.getElementById("secondocarattere").innerText =
+        "Il secondo carattere della stringa invertita è: " + invertita[1];
+}
+
+</script>
+
+</body>
+</html>
